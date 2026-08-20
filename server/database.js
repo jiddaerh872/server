@@ -78,6 +78,13 @@ async function initDb() {
     )
   `);
 
+  try {
+    await run(`ALTER TABLE users ADD COLUMN is_admin INTEGER DEFAULT 0`);
+  } catch (e) {
+    // Ignore if column already exists
+  }
+
+
   await run(`
     CREATE TABLE IF NOT EXISTS menu_items (
       id INTEGER PRIMARY KEY AUTOINCREMENT,

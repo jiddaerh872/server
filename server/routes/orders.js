@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { run, get, all } = require('../database');
-const { authenticateToken } = require('../middleware/auth');
+const { authenticateToken, requireAdmin } = require('../middleware/auth');
 
 // Submit a new order
 router.post('/', authenticateToken, async (req, res) => {
@@ -38,10 +38,10 @@ router.post('/', authenticateToken, async (req, res) => {
       });
     }
 
-    // Add fixed delivery fee ($2.99) and tax (8%)
-    const tax = totalAmount * 0.08;
-    const deliveryFee = 2.99;
-    const finalTotal = parseFloat((totalAmount + tax + deliveryFee).toFixed(2));
+    // Add fixed delivery fee (₦500) and tax (7.5% VAT)
+    const tax = totalAmount * 0.075;
+    const deliveryFee = 500;
+    const finalTotal = Math.round(totalAmount + tax + deliveryFee);
 
     // Create Order Record
     const orderResult = await run(
@@ -53,7 +53,7 @@ router.post('/', authenticateToken, async (req, res) => {
         customer_phone.trim(),
         delivery_address.trim(),
         finalTotal,
-        'Preparing', // Initial status
+        'Pending', // Initial status
         payment_method || 'Cash on Delivery',
         notes || ''
       ]
@@ -78,7 +78,7 @@ router.post('/', authenticateToken, async (req, res) => {
         customer_name,
         delivery_address,
         total_amount: finalTotal,
-        status: 'Preparing',
+        status: 'Pending',
         items: itemRecords,
         created_at: new Date().toISOString()
       }
@@ -107,6 +107,49 @@ router.get('/', authenticateToken, async (req, res) => {
   }
 });
 
+// Admin: Get all orders across system
+router.get('/admin/all', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const orders = await all('SELECT * FROM orders ORDER BY created_at DESC');
+
+    for (const order of orders) {
+      order.items = await all('SELECT * FROM order_items WHERE order_id = ?', [order.id]);
+    }
+
+    res.json({ orders });
+  } catch (err) {
+    console.error('Fetch admin orders error:', err);
+    res.status(500).json({ error: 'Failed to fetch admin orders.' });
+  }
+});
+
+// Admin: Update order status
+router.patch('/admin/:id/status', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    if (!status) {
+      return res.status(400).json({ error: 'Status string is required.' });
+    }
+
+    const existing = await get('SELECT * FROM orders WHERE id = ?', [id]);
+    if (!existing) {
+      return res.status(404).json({ error: 'Order not found.' });
+    }
+
+    await run('UPDATE orders SET status = ? WHERE id = ?', [status, id]);
+
+    const updatedOrder = await get('SELECT * FROM orders WHERE id = ?', [id]);
+    updatedOrder.items = await all('SELECT * FROM order_items WHERE order_id = ?', [id]);
+
+    res.json({ message: 'Order status updated successfully.', order: updatedOrder });
+  } catch (err) {
+    console.error('Update order status error:', err);
+    res.status(500).json({ error: 'Failed to update order status.' });
+  }
+});
+
 // Get single order details
 router.get('/:id', authenticateToken, async (req, res) => {
   try {
@@ -126,3 +169,4 @@ router.get('/:id', authenticateToken, async (req, res) => {
 });
 
 module.exports = router;
+

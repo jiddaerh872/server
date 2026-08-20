@@ -33,11 +33,12 @@ router.post('/register', async (req, res) => {
       id: result.id,
       name: name.trim(),
       email: email.toLowerCase().trim(),
-      phone: phone || ''
+      phone: phone || '',
+      is_admin: 0
     };
 
     // Generate token
-    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ id: user.id, email: user.email, is_admin: user.is_admin }, JWT_SECRET, { expiresIn: '7d' });
 
     res.status(201).json({
       message: 'Account registered successfully',
@@ -73,10 +74,11 @@ router.post('/login', async (req, res) => {
       id: userRow.id,
       name: userRow.name,
       email: userRow.email,
-      phone: userRow.phone
+      phone: userRow.phone,
+      is_admin: userRow.is_admin ? 1 : 0
     };
 
-    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ id: user.id, email: user.email, is_admin: user.is_admin }, JWT_SECRET, { expiresIn: '7d' });
 
     res.json({
       message: 'Logged in successfully',
@@ -92,10 +94,11 @@ router.post('/login', async (req, res) => {
 // Get Current User Profile
 router.get('/me', authenticateToken, async (req, res) => {
   try {
-    const userRow = await get('SELECT id, name, email, phone, created_at FROM users WHERE id = ?', [req.user.id]);
+    const userRow = await get('SELECT id, name, email, phone, is_admin, created_at FROM users WHERE id = ?', [req.user.id]);
     if (!userRow) {
       return res.status(404).json({ error: 'User not found.' });
     }
+    userRow.is_admin = userRow.is_admin ? 1 : 0;
     res.json({ user: userRow });
   } catch (err) {
     console.error('Get user error:', err);
