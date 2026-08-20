@@ -8,15 +8,15 @@ const initialMenuItems = [
     description: 'Crispy fried wrapper filled with seasoned shredded chicken, cabbage, carrots, and glass noodles.',
     price: 1200,
     category: 'Pastries',
-    image_url: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/dc/16/b5/dc16b5ef54dc27131fa0f6fe6dd70f2b.jpg',
     badge: 'Hot & Crispy'
   },
   {
     name: 'Cinnamon Rolls',
     description: 'Soft, fluffy rolled pastry swirled with aromatic cinnamon, brown sugar, and rich cream cheese glaze.',
-    price: 1500,
+    price: 1500, 
     category: 'Pastries',
-    image_url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/e2/78/ac/e278ac617717387bdb2c876e8037d7cb.jpg',
     badge: 'Sweet Treat'
   },
   {
@@ -32,7 +32,7 @@ const initialMenuItems = [
     description: 'Flaky, buttery pastry crust filled with savory minced beef, carrots, potatoes, and signature spices.',
     price: 800,
     category: 'Pastries',
-    image_url: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/32/73/21/32732134fee2f05905366757ca0bd46c.jpg',
     badge: 'Best Seller'
   },
   {
@@ -40,7 +40,7 @@ const initialMenuItems = [
     description: 'Crunchy, candy-coated roasted groundnuts wrapped in a crispy baked dough shell.',
     price: 600,
     category: 'Pastries',
-    image_url: 'https://images.unsplash.com/photo-1567892320421-1c657571ea4e?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/44/e6/52/44e652c543deefa1fe47e97430dee04c.jpg',
     badge: 'Crunchy Snack'
   },
   {
@@ -56,15 +56,15 @@ const initialMenuItems = [
     description: 'Whole hard-boiled egg encased in sweet, golden-fried bread dough. A satisfying traditional Nigerian street favorite.',
     price: 600,
     category: 'Pastries',
-    image_url: 'https://images.unsplash.com/photo-1619221882220-947b3d3c8861?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/01/c4/ed/01c4edc166bb30020484f6a784a68584.jpg',
     badge: 'Classic'
   },
   {
     name: 'Milky Donuts',
     description: 'Pillowy ring donuts drenched in condensed milk syrup and dusted with creamy milk powder.',
     price: 700,
-    category: 'Pastries',
-    image_url: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80',
+    category: 'Pastrieshttps://ima',
+    image_url: 'https://i.pinimg.com/736x/46/82/ab/4682ab975144583f746a6beff9cbfa62.jpg',
     badge: 'Milky Goodness'
   },
   {
@@ -72,7 +72,7 @@ const initialMenuItems = [
     description: 'Golden fried dough balls infused with sweet powdered milk and nutmeg. Warm, soft, and extra rich.',
     price: 1000,
     category: 'Pastries',
-    image_url: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/bc/8d/31/bc8d3121010ddf82a9895561c46a5216.jpg',
     badge: 'Fan Favorite'
   },
   {
@@ -80,7 +80,7 @@ const initialMenuItems = [
     description: 'Crispy, bite-sized fried dough snack scented with nutmeg and vanilla. Perfectly crunchy.',
     price: 500,
     category: 'Pastries',
-    image_url: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/30/4a/d9/304ad9003d1944b20d9a7090e387f3b3.jpg',
     badge: 'Crunchy'
   },
 
@@ -98,7 +98,7 @@ const initialMenuItems = [
     description: 'Artisanal scoop of rich ice cream available in vanilla, strawberry, or Belgian chocolate.',
     price: 1800,
     category: 'Drinks',
-    image_url: 'https://images.unsplash.com/photo-1570197788417-0e82375c9ca7?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/1200x/60/31/8c/60318c429f97489336c76729b27451b2.jpg',
     badge: 'Indulgent'
   },
   {
@@ -106,7 +106,7 @@ const initialMenuItems = [
     description: 'Thick, creamy sweetened probiotic yoghurt drink served ice cold.',
     price: 1500,
     category: 'Drinks',
-    image_url: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/7e/b6/e8/7eb6e835f8b1f85b29b9c6d41b0d04ca.jpg',
     badge: 'Healthy Choice'
   },
   {
@@ -114,15 +114,15 @@ const initialMenuItems = [
     description: 'Nutritious traditional tiger nut milk drink infused with dates, coconut, and a touch of ginger.',
     price: 800,
     category: 'Drinks',
-    image_url: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/6b/e5/ef/6be5ef115d2300caac92cde331b6ef69.jpg',
     badge: 'Traditional'
   },
   {
-    name: 'Kunu Geda',
-    description: 'Nourishing Hausa groundnut (peanut) and rice milk porridge drink, warm and gently spiced.',
+    name: 'Tamarind Juice',
+    description: 'Tangy and refreshing tamarind juice made with fresh tamarind pulp, sugar, and a hint of ginger.',
     price: 800,
     category: 'Drinks',
-    image_url: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/20/c2/3d/20c23dc139efae125a424f3d9cdb35c2.jpg',
     badge: 'Northern Special'
   },
   {
@@ -130,7 +130,7 @@ const initialMenuItems = [
     description: 'Chilled organic hibiscus tea brewed with fresh pineapple juice, ginger, cloves, and mint leaves.',
     price: 600,
     category: 'Drinks',
-    image_url: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+    image_url: 'https://i.pinimg.com/736x/4a/e7/a3/4ae7a3449acbae5847fafe322f16b975.jpg',
     badge: 'Refreshing'
   }
 ];
